@@ -3,3 +3,4 @@
 *
 */
 !.gitignore
+!plot_traj.py

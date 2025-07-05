@@ -32,7 +32,7 @@ RUN apt-get update && \
       apt-get clean && \
       rm -rf /var/lib/apt/lists/*
 
-RUN git clone https://github.com/borglab/gtsam.git && \
+RUN git clone https://kkgithub.com/borglab/gtsam.git && \
       cd gtsam && \
       git checkout 4.2 && \
       mkdir build && \
@@ -52,7 +52,7 @@ RUN git clone https://github.com/borglab/gtsam.git && \
       make -j$(nproc) install
 
 # Install Open_GV
-RUN git clone https://github.com/marcusabate/opengv && \
+RUN git clone https://kkgithub.com/marcusabate/opengv && \
       cd opengv && \
       git apply march_native_disable.patch && \
       mkdir build && \
@@ -64,17 +64,17 @@ RUN git clone https://github.com/marcusabate/opengv && \
 
 # Install DBoW2
 COPY .patches/fix_vocab.patch dbow2.patch
-RUN git clone https://github.com/dorian3d/DBoW2.git
+RUN git clone https://kkgithub.com/dorian3d/DBoW2.git
 RUN cd DBoW2 && \
-      git apply ../dbow2.patch && \
+      # git apply ../dbow2.patch && \
       mkdir build && \
       cd build && \
       cmake .. && \
       make -j$(nproc) install
 
 # Install RobustPGO
-ADD https://api.github.com/repos/MIT-SPARK/Kimera-RPGO/git/refs/heads/master version.json
-RUN git clone https://github.com/MIT-SPARK/Kimera-RPGO.git
+ADD https://api.kkgithub.com/repos/MIT-SPARK/Kimera-RPGO/git/refs/heads/master version.json
+RUN git clone https://kkgithub.com/MIT-SPARK/Kimera-RPGO.git
 RUN cd Kimera-RPGO && \
       mkdir build && \
       cd build && \
@@ -82,5 +82,6 @@ RUN cd Kimera-RPGO && \
       make -j$(nproc) install
 
 # Install Kimera-VIO
-RUN git clone https://github.com/MIT-SPARK/Kimera-VIO.git
-RUN cd Kimera-VIO && mkdir build && cd build && cmake .. && make -j$(nproc)
+RUN git clone https://kkgithub.com/MIT-SPARK/Kimera-VIO.git
+RUN cd Kimera-VIO && mkdir build && cd build && cmake .. && make -j2
+# RUN cd Kimera-VIO && mkdir build && cd build && cmake .. && make -j$(nproc)
