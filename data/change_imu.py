@@ -18,22 +18,24 @@ def signal_fill(signal, target_length):
         return extended[:target_length]
 
 def plot_signal(timestamps, angularv, angulara):
+    tmptime = (timestamps - timestamps[0])/1e9
+
     # 绘制角速度和加速度
     plt.figure(figsize=(12, 6))
     plt.subplot(2, 1, 1)
-    plt.plot(timestamps, angularv[:, 0], label='Angular Velocity X')
-    plt.plot(timestamps, angularv[:, 1], label='Angular Velocity Y')
-    plt.plot(timestamps, angularv[:, 2], label='Angular Velocity Z')
+    plt.plot(tmptime, angularv[:, 0], label='Angular Velocity X')
+    plt.plot(tmptime, angularv[:, 1], label='Angular Velocity Y')
+    plt.plot(tmptime, angularv[:, 2], label='Angular Velocity Z')
     plt.title('Angular Velocity')
-    plt.xlabel('Timestamp [ns]')
+    plt.xlabel('Timestamp [s]')
     plt.ylabel('Angular Velocity [rad/s]')
     plt.legend()
     plt.subplot(2, 1, 2)
-    plt.plot(timestamps, angulara[:, 0], label='Acceleration X')
-    plt.plot(timestamps, angulara[:, 1], label='Acceleration Y')
-    plt.plot(timestamps, angulara[:, 2], label='Acceleration Z')
+    plt.plot(tmptime, angulara[:, 0], label='Acceleration X')
+    plt.plot(tmptime, angulara[:, 1], label='Acceleration Y')
+    plt.plot(tmptime, angulara[:, 2], label='Acceleration Z')
     plt.title('Acceleration')
-    plt.xlabel('Timestamp [ns]')
+    plt.xlabel('Timestamp [s]')
     plt.ylabel('Acceleration [m/s²]')
     plt.legend()
     plt.tight_layout()
@@ -60,8 +62,8 @@ print("采样频率:", fs)
 ts = 1 / fs                 # 采样间隔
 T = 3                       # 攻击信号周期 (秒)
 t = np.arange(0, T + ts, ts)  # 时间向量
-fb = 5                      # 攻击频率 Hz
-c = 0.4                       # 起始幅值
+fb = 20                      # 攻击频率 Hz
+c = 1.0                       # 起始幅值
 k = c / T                   # 下降斜率
 target_length = timestamps.size       # 目标替换数组长度
 print("目标长度:", target_length)
@@ -71,6 +73,9 @@ A = c - k * t
 gyo_att_unit = A * np.sin(2 * np.pi * fb * t)
 acc_att_unit = (-k * np.sin(2 * np.pi * fb * t) +
                 2 * fb * np.pi * np.cos(2 * np.pi * fb * t) * (c - k * t))
+# acc_att_unit太大了，一般不超过9.8m/s²，所以需要缩放
+if np.max(np.abs(acc_att_unit)) > 9.8:
+    acc_att_unit = acc_att_unit / np.max(np.abs(acc_att_unit)) * 9.8
 
 # 转置操作在 numpy 中不是必须的，因为是一维数组
 # 但如果要保持与MATLAB一致的列向量形式，可以 reshape

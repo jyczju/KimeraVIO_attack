@@ -97,9 +97,9 @@ if __name__ == "__main__":
     # -----------------------------
     # 配置参数
     # -----------------------------
-    est_csv_file = './output_logs/exp_20250705/traj_vio_no_attack.csv'  # 替换为你自己的路径
-    # est_csv_file = './output_logs/exp_20250705/traj_vio_attack.csv'  # 替换为你自己的路径
-    truth_csv_file = './output_logs/exp_20250705/ground_truth.csv'  # 替换为你自己的路径
+    # est_csv_file = './output_logs/exp_20250705/traj_vio_no_attack.csv'
+    est_csv_file = './output_logs/exp_20250715_5/traj_vio_attack.csv'
+    truth_csv_file = './output_logs/exp_20250705/ground_truth.csv'
     # 创建 TrajAnalyzer 实例
     traj_analyzer = TrajAnalyzer(est_csv_file, truth_csv_file)
     # 调用方法进行可视化和分析

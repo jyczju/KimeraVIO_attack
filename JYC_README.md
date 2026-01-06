@@ -4,7 +4,7 @@
 
 3. 在wsl中执行xclock，如果出现时钟窗口，说明正常
 
-4. cd ./home/jyc/kimera-vio
+4. cd /home/jyc/kimera-vio
 
 5. 运行./kimera_vio_docker.bash，进入docker容器
 
@@ -51,10 +51,10 @@ traj_vio.csv中的字段含义
 
 # 数据绘图与误差分析
 
-1. 将docker中的/root/Kimera-VIO/output_logs/traj_vio.csv幅值到Windows端的Kimera-vio/output_logs/exp中
+1. 将docker中的/root/Kimera-VIO/output_logs/traj_vio.csv复制到Windows端的Kimera-vio/output_logs/exp中
 
 2. 将WSL中的\\wsl.localhost\Ubuntu\data\datasets\Euroc\V2_01_easy\mav0\state_groundtruth_estimate0\data.csv复制到Windows端的Kimera-vio/output_logs/exp中，作为ground_truth.csv
-3. 修改/outpuy_logs/plot_traj.py的est_csv_file和truth_csv_file路径，执行plot_traj.py
+3. 修改/output_logs/plot_traj.py的est_csv_file和truth_csv_file路径，执行plot_traj.py
 
 
 
