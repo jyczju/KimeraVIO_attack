@@ -4,7 +4,7 @@
 
 3. 在wsl中执行xclock，如果出现时钟窗口，说明正常
 
-4. cd /home/jyc/kimera-vio
+4. cd /home/{username}/kimera-vio
 
 5. 运行./kimera_vio_docker.bash，进入docker容器
 
